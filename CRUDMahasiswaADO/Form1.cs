@@ -303,34 +303,35 @@ namespace CRUDMahasiswaADO
                     fotoColumn.ImageLayout = DataGridViewImageCellLayout.Stretch;
                     fotoColumn.DefaultCellStyle.NullValue = null;
 
-                HitungTotal();
-                foreach (DataGridViewColumn col in dataGridView1.Columns)
-                {
-                    Console.WriteLine("Name: " + col.Name + " | DataPropertyName: " + col.DataPropertyName);
-                }
-
-                if (!string.IsNullOrEmpty(highlightNIM))
-                {
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    HitungTotal();
+                    foreach (DataGridViewColumn col in dataGridView1.Columns)
                     {
-                        if (row.Cells[0].Value != null && row.Cells[0].Value.ToString() == highlightNIM)
+                        Console.WriteLine("Name: " + col.Name + " | DataPropertyName: " + col.DataPropertyName);
+                    }
+
+                    if (!string.IsNullOrEmpty(highlightNIM))
+                    {
+                        foreach (DataGridViewRow row in dataGridView1.Rows)
                         {
-                            row.Selected = true;
-                            dataGridView1.CurrentCell = row.Cells[0];
-                            dataGridView1.FirstDisplayedScrollingRowIndex = row.Index;
-                            break;
+                            if (row.Cells[0].Value != null && row.Cells[0].Value.ToString() == highlightNIM)
+                            {
+                                row.Selected = true;
+                                dataGridView1.CurrentCell = row.Cells[0];
+                                dataGridView1.FirstDisplayedScrollingRowIndex = row.Index;
+                                break;
+                            }
                         }
                     }
-                }
 
-                dataGridView1.Enabled = true;
-                btnImpDb.Enabled = false;
-                btnInsert.Enabled = true;
-                btnUpdate.Enabled = true;
-                btnDelete.Enabled = true;
-                btnCari.Enabled = true;
-                btnReset.Enabled = true;
-                btnTestInjection.Enabled = true;
+                    dataGridView1.Enabled = true;
+                    btnImpDb.Enabled = false;
+                    btnInsert.Enabled = true;
+                    btnUpdate.Enabled = true;
+                    btnDelete.Enabled = true;
+                    btnCari.Enabled = true;
+                    btnReset.Enabled = true;
+                    btnTestInjection.Enabled = true;
+                }
             }
             catch (Exception ex)
             {
