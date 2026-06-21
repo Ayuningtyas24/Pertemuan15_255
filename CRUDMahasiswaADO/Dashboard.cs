@@ -120,5 +120,29 @@ namespace CRUDMahasiswaADO
             legend.Docking = Docking.Right;
             chartProdi.Legends.Add(legend);
         }
+
+        private void btnLoad_Click(object sender, EventArgs e)
+        {
+            button = 1;
+            loadDataChart();
+        }
+
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            button = 0;
+            loadDataChart();
+        }
+
+        private void btnDatamahasiswa_Click(object sender, EventArgs e)
+        {
+            Form1 frm1 = new Form1();
+            frm1.Show();
+            this.Hide();
+        }
+
+        private void chartProdi_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
