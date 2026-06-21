@@ -181,5 +181,48 @@ namespace CRUDMahasiswaADO
             return dtMahasiswa;
         }
 
+        public void InsertLog(string message)
+        {
+            if (conn.State == ConnectionState.Closed)
+            {
+                conn.Open();
+            }
+
+            SqlCommand cmd = new SqlCommand("sp_LogMessage", conn);
+
+            cmd.Parameters.AddWithValue("@psn", message);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.ExecuteNonQuery();
+        }
+
+        public DataTable getProdi()
+        {
+            if (conn.State == ConnectionState.Closed)
+            {
+                conn.Open();
+            }
+
+            SqlCommand cmd = new SqlCommand("select namaprodi from ProgramStudi", conn);
+            cmd.CommandType = CommandType.Text;
+            dtProdi = new DataTable();
+            da = new SqlDataAdapter(cmd);
+            da.Fill(dtProdi);
+
+            return dtProdi;
+        }
+
+        public string GetKodeProdiByName(string namaProdi)
+        {
+            using (SqlConnection localConn = new SqlConnection(connectionString))
+            {
+                localConn.Open();
+                using (SqlCommand cmd = new SqlCommand("SELECT KodeProdi FROM ProgramStudi WHERE NamaProdi = @pNama", localConn))
+                {
+                    cmd.Parameters.AddWithValue("@pNama", namaProdi);
+                    object result = cmd.ExecuteScalar();
+                    return result != null ? result.ToString().Trim() : namaProdi;
+                }
+            }
+        }
     }
 }
