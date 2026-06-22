@@ -66,11 +66,6 @@ namespace CRUDMahasiswaADO
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(dbLogic.GetConnectionString()))
-                {
-                    conn.Open();
-                    MessageBox.Show("Koneksi Berhasil");
-                }
             }
             catch (SqlException ex)
             {

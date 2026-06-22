@@ -14,9 +14,16 @@ namespace CRUDMahasiswaADO
         [STAThread]
         static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Dashboard());
+            try 
+            {
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new Dashboard());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ERROR APP START:\n" + ex.ToString());
+            }
         }
     }
 }

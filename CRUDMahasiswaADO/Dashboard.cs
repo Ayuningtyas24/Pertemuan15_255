@@ -16,6 +16,7 @@ namespace CRUDMahasiswaADO
 
         public Dashboard()
         {
+            MessageBox.Show("Dashboard constructor OK");
             InitializeComponent();
         }
 
@@ -23,6 +24,7 @@ namespace CRUDMahasiswaADO
         {
             try
             {
+                MessageBox.Show("Dashboard_Load OK");
                 dtpTanggalMasuk.MinDate = new DateTime(2000, 1, 1);
                 dtpTanggalMasuk.Format = DateTimePickerFormat.Custom;
                 dtpTanggalMasuk.CustomFormat = "yyyy";
@@ -82,6 +84,8 @@ namespace CRUDMahasiswaADO
                 {
                     Series s = new Series("Mahasiswa");
                     s.ChartType = SeriesChartType.Column;
+                    s.XValueType = ChartValueType.String;
+                    s.YValueType = ChartValueType.Int32;
                     foreach (DataRow row in dt.Rows)
                     {
                         string prodi = row["NamaProdi"].ToString();
@@ -96,15 +100,14 @@ namespace CRUDMahasiswaADO
                     s.ChartType = tipe;
 
                     s.IsValueShownAsLabel = true;
-                    s.Label = "#VALX";
-                    s.LegendText = "#VALX";
 
                     foreach (DataRow row in dt.Rows)
                     {
                         string prodi = row["NamaProdi"].ToString();
                         int jumlah = Convert.ToInt32(row["JmlhMhs"]);
 
-                        s.Points.AddXY(prodi, jumlah);
+                        int index = s.Points.AddXY(prodi, jumlah);
+                        s.Points[index].LegendText = prodi;
                     }
                     chartProdi.Series.Add(s);
                 }
@@ -119,6 +122,7 @@ namespace CRUDMahasiswaADO
             Legend legend = new Legend("MainLegend");
             legend.Docking = Docking.Right;
             chartProdi.Legends.Add(legend);
+            chartProdi.DataBind();
         }
 
         private void btnLoad_Click(object sender, EventArgs e)

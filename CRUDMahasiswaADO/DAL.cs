@@ -5,18 +5,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq.Expressions;
+using System.Windows.Forms;
+using System.Runtime.Remoting.Messaging;
 
 namespace CRUDMahasiswaADO
 {
     internal class DAL
     {
         static string connectionString = @"Data Source=AYUNINGTYAS\AYUNINGTYAS;Initial Catalog=DBAkademikADO;Integrated Security=True;";
-
-        public string GetConnectionString()
-        {
-            return connectionString;
-        }
-
         SqlConnection conn = new SqlConnection(connectionString);
 
         SqlDataAdapter da;
